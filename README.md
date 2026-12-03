@@ -22,10 +22,10 @@ sudo ./sniffer.py --help
 
 Capture 10 packets and save them to a file:
 ```bash
-sudo ./csniffer.py -c 10 -w out.pcap
+sudo ./sniffer.py -c 10 -w out.pcap
 ```
 
 Capture packets until keyboard interrupt in verbose mode:
 ```bash
-sudo ./csniffer.py -v
+sudo ./sniffer.py -v
 ```
