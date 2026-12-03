@@ -1,6 +1,6 @@
-from src.constants import DEFAULT_SNAPLEN
-import time
 import struct
+
+from constants import DEFAULT_SNAPLEN
 
 
 class PcapEncoder:
@@ -9,9 +9,11 @@ class PcapEncoder:
     Creates header for .pcap file and encodes each packet.
     """
 
-    def encode(self, packet: bytes, snaplen: int = DEFAULT_SNAPLEN) -> bytes:
+    def encode(
+        self, packet: bytes, snaplen: int = DEFAULT_SNAPLEN, ts: float = 0
+    ) -> bytes:
         """Encode single packet into .pcap format bytes stream"""
-        return self._packet_record(packet, snaplen) + packet[:snaplen]
+        return self._packet_record(packet, snaplen, ts) + packet[:snaplen]
 
     def header(self) -> bytes:
         """Create header for .pcap file."""
@@ -26,9 +28,8 @@ class PcapEncoder:
             1,  # Linktype and additional info
         )
 
-    def _packet_record(self, packet: bytes, snaplen: int) -> bytes:
+    def _packet_record(self, packet: bytes, snaplen: int, ts: float) -> bytes:
         """Create record for single packet."""
-        ts = time.time()
         ts_sec = int(ts)
         ts_usec = int((ts - ts_sec) * 1_000_000)
 
