@@ -24,7 +24,7 @@ def parse_args():
         action="append",
         required=True,
         metavar="IFACES",
-        help="specify interfaces to listen",
+        help="specify interfaces to listen (to add several ifaces use: -i iface1 -i iface2 ...)",
     )
 
     parser.add_argument("-w", metavar="FILE", help="write output to the .pcap file")
