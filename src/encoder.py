@@ -1,6 +1,6 @@
 import struct
 
-from constants import DEFAULT_SNAPLEN
+from src.constants import DEFAULT_SNAPLEN
 
 
 class PcapEncoder:

@@ -4,7 +4,7 @@ import socket
 import threading
 import time
 
-from constants import MAX_QUEUE_SIZE, PACKET_SIZE
+from src.constants import MAX_QUEUE_SIZE, PACKET_SIZE
 
 ETH_P_ALL = 0x0003
 POLL_INTERVAL = 0.5

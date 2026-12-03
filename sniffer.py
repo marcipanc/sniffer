@@ -4,9 +4,9 @@ import argparse
 import socket
 import sys
 
-from encoder import PcapEncoder
-from packet import Packet, TCPHeader, UDPHeader
-from packet_capture import PacketCapture
+from src.encoder import PcapEncoder
+from src.packet import Packet, TCPHeader, UDPHeader
+from src.packet_capture import PacketCapture
 
 ERROR_EXCEPTION = 1
 
@@ -19,7 +19,12 @@ def parse_args():
     )
 
     parser.add_argument(
-        "-i", required=True, metavar="IFACE", help="specify interface to listen"
+        "-i",
+        dest="ifaces",
+        action="append",
+        required=True,
+        metavar="IFACES",
+        help="specify interfaces to listen",
     )
 
     parser.add_argument("-w", metavar="FILE", help="write output to the .pcap file")
@@ -111,12 +116,13 @@ def main():
     args = parse_args()
 
     available = {name for _, name in socket.if_nameindex()}
-    if args.i not in available:
-        fail(
-            f"no such interface: {args.i!r}. Available: {', '.join(sorted(available))}"
-        )
+    for iface in args.ifaces:
+        if iface not in available:
+            fail(
+                f"no such interface: {iface!r}. Available: {', '.join(sorted(available))}"
+            )
 
-    capture = PacketCapture([args.i])
+    capture = PacketCapture(args.ifaces)
     try:
         capture.start()
     except PermissionError:
