@@ -5,7 +5,7 @@ import socket
 import sys
 
 from src.encoder import PcapEncoder
-from src.packet import Packet, TCPHeader, UDPHeader
+from src.packet import IPv4Header, Packet, TCPHeader, UDPHeader
 from src.packet_capture import PacketCapture
 
 ERROR_EXCEPTION = 1
@@ -78,12 +78,17 @@ def check_proto(proto, packet):
 def check_host(host, packet):
     if host is None:
         return True
-
-    if ip := packet.ip:
-        if ip.src == host or ip.dst == host:
-            return True
-
-    return False
+    if packet.ip is None:
+        return False
+    if isinstance(packet.ip, IPv4Header):
+        af = socket.AF_INET
+    else:
+        af = socket.AF_INET6
+    try:
+        host_b = socket.inet_pton(af, host)
+    except OSError:
+        return False
+    return packet.ip.src == host_b or packet.ip.dst == host_b
 
 
 def check_port(port, packet):
@@ -146,7 +151,11 @@ def main():
             packet, t, iface = curr
             if not packet or not iface:
                 continue
-            packet = Packet(packet, t, iface)
+
+            try:
+                packet = Packet(packet, t, iface)
+            except ValueError:
+                continue
 
             if not check_proto(args.proto, packet):
                 continue
