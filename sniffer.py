@@ -7,6 +7,7 @@ import sys
 from src.encoder import PcapEncoder
 from src.packet import IPv4Header, Packet, TCPHeader, UDPHeader
 from src.packet_capture import PacketCapture
+from src.report import new_stats, report, update
 
 ERROR_EXCEPTION = 1
 
@@ -58,6 +59,10 @@ def parse_args():
         type=int,
         metavar="PORT",
         help="filter packets by source or destination port",
+    )
+
+    parser.add_argument(
+        "--report", action="store_true", help="make the sniffing report"
     )
 
     return parser.parse_args()
@@ -119,6 +124,7 @@ def hexdump(data):
 
 def main():
     args = parse_args()
+    stats = new_stats() if args.report else None
 
     available = {name for _, name in socket.if_nameindex()}
     for iface in args.ifaces:
@@ -177,6 +183,9 @@ def main():
             if args.x:
                 print(hexdump(packet.raw))
 
+            if stats:
+                update(stats, packet)
+
             if N is not None:
                 N -= 1
 
@@ -188,6 +197,9 @@ def main():
         capture.stop()
         if file:
             file.close()
+        if stats:
+            print()
+            report(stats)
 
 
 if __name__ == "__main__":
