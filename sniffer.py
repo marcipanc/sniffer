@@ -143,7 +143,7 @@ def main():
             curr = capture.next_packet(timeout=1)
             if not curr:
                 continue
-            packet, iface, t = curr
+            packet, t, iface = curr
             if not packet or not iface:
                 continue
             packet = Packet(packet, t, iface)

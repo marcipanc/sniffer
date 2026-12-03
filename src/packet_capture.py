@@ -84,7 +84,7 @@ class PacketCapture:
                     return
 
                 try:
-                    self._packet_queue.put_nowait((packet, iface, time.time()))
+                    self._packet_queue.put_nowait((packet, time.time(), iface))
                     self._captured += 1
                 except queue.Full:
                     self._dropped += 1
@@ -113,7 +113,7 @@ class PacketCapture:
 
     def next_packet(
         self, timeout: float | None = None
-    ) -> tuple[bytes | None, str, float] | None:
+    ) -> tuple[bytes | None, float, str] | None:
         """Pop the oldest packet in the queue with iface, `None` if empty after timeout."""
         try:
             return self._packet_queue.get(timeout=timeout)
