@@ -1,4 +1,4 @@
-# Traffic Sniffer v0.2
+# Traffic Sniffer v0.3
 
 A CLI application designed to capture network traffic and save it in PCAP format
 
@@ -9,7 +9,7 @@ A CLI application designed to capture network traffic and save it in PCAP format
 
 ## Project Structure
 
-* `csniffer.py` — Main console application entry point.
+* `sniffer.py` — Main console application entry point.
 * `src/` — Core logic and packet encoding.
 * `tests/` — Test suites. Run all tests simultaneously using ./runtests.sh
 
@@ -17,12 +17,12 @@ A CLI application designed to capture network traffic and save it in PCAP format
 
 View all available options and flags:
 ```bash
-sudo ./csniffer.py --help
+sudo ./sniffer.py --help
 ```
 
 Capture 10 packets and save them to a file:
 ```bash
-sudo ./csniffer.py -c 10 -o out.pcap
+sudo ./csniffer.py -c 10 -w out.pcap
 ```
 
 Capture packets until keyboard interrupt in verbose mode:
